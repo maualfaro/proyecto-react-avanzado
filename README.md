@@ -42,18 +42,26 @@ Tabs
 Tabs.Header
 Tabs.Tab
 Tabs.Content
+
+
 ⚙️ Instrucciones de instalación
 npm install
 npm run dev
+
+
 🧪 Funcionalidades implementadas
 Renderizado de lista de tareas
 Alternar estado de tareas (completado / pendiente)
 Componentes UI reutilizables
 Navegación con Tabs
+
+
 🧠 Tecnologías utilizadas
 React
 TypeScript
 Vite
+
+
 ✨ Funcionalidades extra
 Componente compuesto (Tabs)
 Arquitectura limpia con alias (@/)
