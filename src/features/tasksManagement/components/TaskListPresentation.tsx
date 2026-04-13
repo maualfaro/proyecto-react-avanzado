@@ -34,10 +34,11 @@ export function TaskListPresentation({
           variant={task.completed ? 'success' : 'warning'}
         />
 
-          <Button
-            label={task.completed ? 'Incompleta' : 'Completar'}
-            onClick={() => onToggleTask(task.id)}
-          />
+         <Button
+          label={task.completed ? 'Sin terminar' : 'Completar'}
+          variant={task.completed ? 'danger' : 'primary'}
+          onClick={() => onToggleTask(task.id)}
+        />
         </Card>
       ))}
     </div>
