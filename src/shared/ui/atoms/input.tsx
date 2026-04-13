@@ -1,3 +1,5 @@
+import TextField from '@mui/material/TextField'
+
 type InputProps = {
   value: string
   onChange: (value: string) => void
@@ -6,10 +8,13 @@ type InputProps = {
 
 export function Input({ value, onChange, placeholder }: InputProps) {
   return (
-    <input
+    <TextField
       value={value}
       onChange={(e) => onChange(e.target.value)}
       placeholder={placeholder}
+      size="small"
+      variant="outlined"
+      fullWidth
     />
   )
 }

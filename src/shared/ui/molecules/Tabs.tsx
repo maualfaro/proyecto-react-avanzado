@@ -9,14 +9,21 @@ const TabsContext = createContext<TabsContextType | null>(null)
 
 function useTabs() {
   const context = useContext(TabsContext)
+
   if (!context) {
     throw new Error('Tabs components must be used inside Tabs')
   }
+
   return context
 }
 
-export function Tabs({ children }: { children: ReactNode }) {
-  const [activeTab, setActiveTab] = useState('tasks')
+type TabsProps = {
+  children: ReactNode
+  defaultTab?: string
+}
+
+export function Tabs({ children, defaultTab = 'tasks' }: TabsProps) {
+  const [activeTab, setActiveTab] = useState(defaultTab)
 
   return (
     <TabsContext.Provider value={{ activeTab, setActiveTab }}>
@@ -25,10 +32,17 @@ export function Tabs({ children }: { children: ReactNode }) {
   )
 }
 
+/* ---------------- HEADER ---------------- */
 
 Tabs.Header = function Header({ children }: { children: ReactNode }) {
-  return <div style={{ display: 'flex', gap: '10px', marginBottom: '10px' }}>{children}</div>
+  return (
+    <div style={{ display: 'flex', gap: 10, marginBottom: 10 }}>
+      {children}
+    </div>
+  )
 }
+
+/* ---------------- TAB ---------------- */
 
 Tabs.Tab = function Tab({
   id,
@@ -39,20 +53,25 @@ Tabs.Tab = function Tab({
 }) {
   const { activeTab, setActiveTab } = useTabs()
 
+  const isActive = activeTab === id
+
   return (
     <button
       onClick={() => setActiveTab(id)}
       style={{
-        fontWeight: activeTab === id ? 'bold' : 'normal',
-        borderBottom: activeTab === id ? '2px solid blue' : 'none',
-        padding: '5px 10px',
+        padding: '6px 12px',
         cursor: 'pointer',
+        border: 'none',
+        background: 'transparent',
+        borderBottom: isActive ? '2px solid blue' : '2px solid transparent',
+        fontWeight: isActive ? 'bold' : 'normal',
       }}
     >
       {children}
     </button>
   )
 }
+
 
 Tabs.Content = function Content({
   id,
@@ -63,7 +82,7 @@ Tabs.Content = function Content({
 }) {
   const { activeTab } = useTabs()
 
-  if (id !== activeTab) return null
+  if (activeTab !== id) return null
 
   return <div>{children}</div>
 }

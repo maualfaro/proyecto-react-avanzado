@@ -1,3 +1,5 @@
+import MuiButton from '@mui/material/Button'
+
 type ButtonProps = {
   label: string
   onClick?: () => void
@@ -9,29 +11,16 @@ export function Button({
   onClick,
   variant = 'primary',
 }: ButtonProps) {
-  const styles = {
-    primary: {
-      background: 'blue',
-      color: 'white',
-    },
-    danger: {
-      background: 'red',
-      color: 'white',
-    },
-  }
+  const muiVariant = variant === 'danger' ? 'contained' : 'contained'
+  const color = variant === 'danger' ? 'error' : 'primary'
 
   return (
-    <button
+    <MuiButton
+      variant={muiVariant}
+      color={color}
       onClick={onClick}
-      style={{
-        padding: '6px 10px',
-        border: 'none',
-        borderRadius: '5px',
-        cursor: 'pointer',
-        ...styles[variant],
-      }}
     >
       {label}
-    </button>
+    </MuiButton>
   )
 }
