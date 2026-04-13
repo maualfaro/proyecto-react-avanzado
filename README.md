@@ -1,104 +1,60 @@
-# React Architecture Practice
+🏗️ Práctica de Arquitectura en React
+📚 Información del curso
+Curso: React Avanzado
+🚀 Descripción del proyecto
 
-## 📚 Course Information
+Este proyecto demuestra una arquitectura escalable en React utilizando:
 
-* **Course:** React Avanzado (SOFT-749)
-* **Practice:** 1 - Arquitectura y Patrones de Componentes
+Estructura basada en features (por funcionalidades)
+Principios de Atomic Design (Átomos y Moléculas)
+Patrón Container / Presentational
+Componentes compuestos (Compound Components)
+TypeScript para tipado seguro
+🧱 Arquitectura
+📁 Estructura basada en features
 
----
-
-## 🚀 Project Overview
-
-This project demonstrates a scalable React architecture using:
-
-* Feature-based folder structure
-* Atomic Design principles (Atoms & Molecules)
-* Container/Presentational pattern
-* Compound Components
-* TypeScript for type safety
-
----
-
-## 🧱 Architecture
-
-### 📁 Feature-Based Structure
-
-Each feature is self-contained:
+Cada funcionalidad está aislada y es autónoma:
 
 src/features/tasks/
+components/
+hooks/
+utils/
+types.ts
+index.ts
+🎨 Atomic Design
+Átomos
 
-* components/
-* hooks/
-* utils/
-* types.ts
-* index.ts
+Componentes básicos y reutilizables:
 
----
+Button
+Moléculas
 
-### 🎨 Atomic Design
+Componentes compuestos:
 
-#### Atoms
-
-Reusable basic components:
-
-* Button
-
-#### Molecules
-
-Composed components:
-
-* Card
-* Tabs (Compound Component)
-
----
-
-### 🧠 Patterns Used
-
-#### Container / Presentational
-
-* `TaskListContainer` → handles logic and state
-* `TaskListPresentation` → handles UI rendering
-
-#### Compound Components
-
-* `Tabs`
-
-  * Tabs.Header
-  * Tabs.Tab
-  * Tabs.Content
-
----
-
-## ⚙️ Setup Instructions
-
-```bash
+Card
+Tabs (Componente compuesto)
+🧠 Patrones utilizados
+Container / Presentational
+TaskListContainer → maneja lógica y estado
+TaskListPresentation → maneja la UI
+Componentes compuestos
+Tabs
+Tabs.Header
+Tabs.Tab
+Tabs.Content
+⚙️ Instrucciones de instalación
 npm install
 npm run dev
-```
-
----
-
-## 🧪 Features Implemented
-
-* Task list rendering
-* Toggle task completion
-* Reusable UI components
-* Tabs navigation component
-
----
-
-## 🧠 Technologies Used
-
-* React
-* TypeScript
-* Vite
-
----
-
-## ✨ Bonus Features
-
-* Compound Component (Tabs)
-* Clean architecture with alias (`@/`)
-* Reusable and scalable component design
-
----
+🧪 Funcionalidades implementadas
+Renderizado de lista de tareas
+Alternar estado de tareas (completado / pendiente)
+Componentes UI reutilizables
+Navegación con Tabs
+🧠 Tecnologías utilizadas
+React
+TypeScript
+Vite
+✨ Funcionalidades extra
+Componente compuesto (Tabs)
+Arquitectura limpia con alias (@/)
+Diseño de componentes reutilizables y escalables
